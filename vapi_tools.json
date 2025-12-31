@@ -1,0 +1,69 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "checkAvailability",
+      "description": "Check if a specific time slot is available for a service.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "The ISO 8601 date-time of the desired slot, e.g., 2023-10-27T14:30:00Z"
+          },
+          "serviceName": {
+            "type": "string",
+            "description": "Optional name of the service, e.g., 'General Consultation'"
+          }
+        },
+        "required": ["startTime"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "getAvailableSlots",
+      "description": "Get a list of available time slots for a specific date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "The date to check in YYYY-MM-DD format, e.g., 2023-10-27"
+          },
+          "serviceName": {
+            "type": "string",
+            "description": "Optional name of the service."
+          }
+        },
+        "required": ["date"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "createBooking",
+      "description": "Book a specific time slot for the user.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "The ISO 8601 date-time to book."
+          },
+          "customerName": {
+            "type": "string",
+            "description": "The name of the customer."
+          },
+          "customerPhone": {
+            "type": "string",
+            "description": "The phone number of the customer."
+          }
+        },
+        "required": ["startTime", "customerName"]
+      }
+    }
+  }
+]
